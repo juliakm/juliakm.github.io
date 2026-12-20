@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>Hi, I’m Julia.</h1>
+  <p>I’m a writer and developer. These are projects I’ve made in history, data and code.</p>
+</section>
+
+<section aria-labelledby="projects-h">
+  <h2 id="projects-h">Projects</h2>
+  <ul class="projects">
+    {% for p in site.data.projects %}
+    <li>
+      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+      <p>{{ p.summary }}</p>
+      <p class="meta">{{ p.year }}{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
