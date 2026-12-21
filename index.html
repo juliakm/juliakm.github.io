@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>Projects</h1>
+  <p>I like old records, big spreadsheets, and the stories hiding in them. Here’s what I’ve made.</p>
+</section>
+
+<ul class="projects" aria-label="Projects">
+  {% for p in site.data.projects %}
+  <li>
+    <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+    <p>{{ p.summary }}</p>
+    <p class="meta">{{ p.year }}{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
+  </li>
+  {% endfor %}
+</ul>
