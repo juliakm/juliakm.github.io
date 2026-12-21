@@ -2,18 +2,16 @@
 layout: default
 ---
 <section class="intro">
-  <h1 class="tagline">Searching for stories in old records and big spreadsheets.</h1>
+  <h1>Projects</h1>
+  <p>I like old records, big spreadsheets, and the stories hiding in them. Here’s what I’ve made.</p>
 </section>
 
-<section aria-labelledby="projects-h">
-  <h2 id="projects-h">Projects</h2>
-  <ul class="projects">
-    {% for p in site.data.projects %}
-    <li>
-      <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-      <p>{{ p.summary }}</p>
-      <p class="meta">{{ p.year }}{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
-    </li>
-    {% endfor %}
-  </ul>
-</section>
+<ul class="projects" aria-label="Projects">
+  {% for p in site.data.projects %}
+  <li>
+    <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+    <p>{{ p.summary }}</p>
+    <p class="meta">{{ p.year }}{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
+  </li>
+  {% endfor %}
+</ul>

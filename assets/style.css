@@ -33,9 +33,12 @@ h2 {
   font-size: 0.8rem; font-family: var(--sans); letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--muted); margin: 3rem 0 1rem;
 }
-h3 { font-size: 1.3rem; margin: 0 0 0.35rem; }
-h3 a { color: var(--text); text-decoration: none; }
-h3 a:hover { color: var(--accent); }
+h3, .projects h2 {
+  font-family: var(--serif); font-size: 1.3rem; letter-spacing: normal;
+  text-transform: none; color: var(--text); margin: 0 0 0.35rem;
+}
+.projects h2 a { color: var(--text); text-decoration: none; }
+.projects h2 a:hover { color: var(--accent); }
 
 .site-header {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -51,7 +54,8 @@ nav a:hover, nav a[aria-current="page"] { color: var(--text); }
 }
 .theme-toggle:hover { color: var(--text); }
 
-.intro p { font-size: 1.2rem; color: var(--muted); margin: 0; }
+.intro { margin-bottom: 2.5rem; }
+.intro p { margin: 0; }
 
 .projects { list-style: none; margin: 0; padding: 0; }
 .projects li { padding: 1.5rem 0; border-top: 1px solid var(--rule); }
@@ -68,5 +72,3 @@ nav a:hover, nav a[aria-current="page"] { color: var(--text); }
 .site-footer a:hover { color: var(--accent); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.intro .tagline { font-size: 1.35rem; font-weight: 500; margin: 0; }
