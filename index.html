@@ -2,16 +2,22 @@
 layout: default
 ---
 <section class="intro">
-  <h1>Projects</h1>
+  <div class="divider-tab"><h1>Projects</h1></div>
   <p>I like old records, big spreadsheets, and the stories hiding in them.</p>
 </section>
 
 <ul class="projects" aria-label="Projects">
   {% for p in site.data.projects %}
-  <li>
-    <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
-    <p>{{ p.summary }}</p>
-    <p class="meta">{{ p.year }}{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
+  <li class="card">
+    <p class="callno" aria-label="Call number">{{ p.call_number | join: '<br>' }}</p>
+    <div class="card-body">
+      <p class="dateline">{{ p.year }}</p>
+      <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+      <p>{{ p.summary }}</p>
+      <p class="meta"><a href="{{ p.url | relative_url }}">Open project</a>{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
+      {% if p.subjects %}<p class="tracings">{% for s in p.subjects %}{{ forloop.index }}. {{ s }}. {% endfor %}I. Title.</p>{% endif %}
+    </div>
+    <span class="rod-hole" aria-hidden="true"></span>
   </li>
   {% endfor %}
 </ul>

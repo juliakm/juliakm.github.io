@@ -1,15 +1,28 @@
-# Each project on the home page. To add one, copy an entry and edit it.
+# Each project on the home page, shown as a library catalog card.
+# To add one, copy an entry and edit it.
 # url: where the project lives. Projects in their own repo with GitHub Pages
 #      turned on appear at https://juliakm.com/<repo-name>/
 # code: optional link to the source.
+# call_number: a Dewey-style call number for the card's top-left corner.
+# subjects: subject headings, listed as "tracings" at the bottom of the card.
 - title: What Happened to the Jews of Nowa Slupia?
   url: /nowaslupiaproject/
   code: https://github.com/juliakm/nowaslupiaproject
   year: 2003, restored 2026
+  call_number: [940.5318, KUL]
   summary: A family trip to a village in Poland in search of its Jewish community, with photos, a video interview, maps, a sourced list of named residents and family recordings.
+  subjects:
+    - Jews—Poland—Nowa Słupia—History
+    - Holocaust, Jewish (1939–1945)
+    - Genealogy
+    - Oral history
 
 - title: Awards Patterns
   url: /awards-patterns/
   code: https://github.com/juliakm/awards-patterns
   year: 2026
+  call_number: [791.43079, KUL]
   summary: Data experiments on Oscar history for movie fans, starting with how often the most-nominated film wins Best Picture.
+  subjects:
+    - Academy Awards (Motion pictures)—History
+    - Motion pictures—Statistics
