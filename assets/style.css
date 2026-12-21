@@ -68,13 +68,18 @@ h3, .projects h2 {
   border-bottom: 1px solid var(--rule);
 }
 .site-name { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--text); text-decoration: none; }
-nav { display: flex; gap: 1.25rem; align-items: baseline; }
+nav { display: flex; gap: 1.25rem; align-items: center; }
 nav a { color: var(--muted); text-decoration: none; }
 nav a:hover, nav a[aria-current="page"] { color: var(--text); }
 .theme-toggle {
   font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer;
 }
-.theme-toggle:hover { color: var(--text); }
+.theme-toggle:hover { color: var(--accent); }
+.theme-toggle { display: inline-flex; align-items: center; padding: 0.2rem; }
+.theme-toggle svg { display: block; }
+/* Lit bulb while the lights are on (light mode); empty bulb once they're off */
+.theme-toggle .bulb-regular, .theme-toggle[data-dark="true"] .bulb-solid { display: none; }
+.theme-toggle[data-dark="true"] .bulb-regular { display: block; }
 
 .intro { margin-bottom: 2.5rem; }
 .intro p { margin: 0; }

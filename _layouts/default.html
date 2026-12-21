@@ -20,7 +20,7 @@
     <nav>
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Projects</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
-      <button type="button" class="theme-toggle">Dark</button>
+      <button type="button" class="theme-toggle" aria-label="Turn the lights off" title="Turn the lights off">{% include icons/lightbulb-solid.svg %}{% include icons/lightbulb-regular.svg %}</button>
     </nav>
   </header>
 
@@ -44,7 +44,10 @@
         return root.dataset.theme ? root.dataset.theme === 'dark'
           : matchMedia('(prefers-color-scheme: dark)').matches;
       }
-      function label() { btn.textContent = isDark() ? 'Light' : 'Dark'; }
+      function label() {
+        var dark = isDark(), t = dark ? 'Turn the lights on' : 'Turn the lights off';
+        btn.dataset.dark = dark; btn.setAttribute('aria-label', t); btn.title = t;
+      }
       label();
       btn.addEventListener('click', function () {
         root.dataset.theme = isDark() ? 'light' : 'dark';
