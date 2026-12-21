@@ -8,10 +8,11 @@ layout: default
 
 <ul class="projects" aria-label="Projects">
   {% for p in site.data.projects %}
-  <li>
+  <li class="card">
+    <p class="card-head"><span>No. {{ forloop.index | prepend: '00' | slice: -3, 3 }}</span><span>{{ p.year }}</span></p>
     <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
     <p>{{ p.summary }}</p>
-    <p class="meta">{{ p.year }}{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
+    <p class="meta"><a href="{{ p.url | relative_url }}">Open project</a>{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
   </li>
   {% endfor %}
 </ul>
