@@ -1,10 +1,18 @@
+/* Newsreader by Production Type, SIL Open Font License (assets/fonts/Newsreader-OFL.txt) */
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
   --bg: #fbfaf7;
   --text: #22201c;
   --muted: #6b665d;
   --rule: #e4e0d8;
   --accent: #9a3b1e;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --serif: "Newsreader", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
