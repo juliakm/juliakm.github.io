@@ -1,6 +1,6 @@
-/* IBM Plex Mono, SIL Open Font License (assets/fonts/IBMPlexMono-OFL.txt) */
-@font-face { font-family: "IBM Plex Mono"; src: url("fonts/plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url("fonts/plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+/* Courier Prime, SIL Open Font License (assets/fonts/CourierPrime-OFL.txt) */
+@font-face { font-family: "Courier Prime"; src: url("fonts/courier-prime-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("fonts/courier-prime-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 /* Newsreader by Production Type, SIL Open Font License (assets/fonts/Newsreader-OFL.txt) */
 @font-face {
@@ -19,19 +19,20 @@
   --accent: #87642a;
   --serif: "Newsreader", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --card: #fcfaf5;
+  --mono: "Courier Prime", "Courier New", monospace;
+  --card: #fdf9ef;
+  --brass: #a8843f;
   --ledger: rgba(135, 100, 42, 0.08);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141210; --text: #e9e4dc; --muted: #a99f92; --rule: #3a342d; --accent: #c9a45c; --card: #1d1a17; --ledger: rgba(201, 164, 92, 0.05);
+    --bg: #141210; --text: #e9e4dc; --muted: #a99f92; --rule: #3a342d; --accent: #c9a45c; --card: #1f1c18; --brass: #b8964f; --ledger: rgba(201, 164, 92, 0.05);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141210; --text: #e9e4dc; --muted: #a99f92; --rule: #3a342d; --accent: #c9a45c; --card: #1d1a17; --ledger: rgba(201, 164, 92, 0.05);
+  --bg: #141210; --text: #e9e4dc; --muted: #a99f92; --rule: #3a342d; --accent: #c9a45c; --card: #1f1c18; --brass: #b8964f; --ledger: rgba(201, 164, 92, 0.05);
   color-scheme: dark;
 }
 
@@ -94,24 +95,54 @@ nav a:hover, nav a[aria-current="page"] { color: var(--text); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* Archive cards: each project is an index card with a catalog line */
-.projects { display: grid; gap: 1.25rem; }
+/* Catalog cards: each project is a library catalog card */
+.projects { display: grid; gap: 1.5rem; }
 .projects li.card {
+  position: relative;
+  display: grid; grid-template-columns: 6.5rem 1fr; gap: 0 1rem;
   background: var(--card);
   border: 1px solid var(--rule);
   border-radius: 3px;
-  padding: 1rem 1.5rem 1.25rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  padding: 1.25rem 1.5rem 2.25rem;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 14px -8px rgba(60, 40, 10, 0.25);
 }
-.projects li.card:first-child { padding-top: 1rem; }
-.card-head {
-  display: flex; justify-content: space-between; gap: 1rem;
-  font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--muted);
-  padding-bottom: 0.5rem; margin: 0 0 0.85rem !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+.projects li.card:first-child { padding-top: 1.25rem; }
+.callno, .dateline, .tracings, .projects .meta { font-family: var(--mono); color: var(--muted); }
+.callno { margin: 0.15rem 0 0; font-size: 0.85rem; line-height: 1.35; }
+.dateline { margin: 0 0 0.35rem !important; font-size: 0.85rem; }
+.projects .meta { font-size: 0.85rem; margin: 0.75rem 0 0; }
+.tracings {
+  margin: 1rem 0 0 !important; padding-top: 0.6rem;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.78rem; line-height: 1.5;
 }
-.projects .meta { font-family: var(--mono); font-size: 0.8rem; margin: 0.75rem 0 0; }
+/* The punched hole where the drawer rod went through */
+.rod-hole {
+  position: absolute; left: 50%; bottom: 0.6rem; transform: translateX(-50%);
+  width: 0.9rem; height: 0.9rem; border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+@media (max-width: 560px) {
+  .projects li.card { grid-template-columns: 1fr; }
+  .callno { margin-bottom: 0.5rem; }
+}
+
+/* "Projects" as a brass label holder on a catalog drawer */
+.drawer-label {
+  position: relative; display: inline-block;
+  font-size: 1.5rem; letter-spacing: 0.02em;
+  padding: 0.3rem 1.6rem; margin-bottom: 1rem;
+  background: var(--card);
+  border: 2px solid var(--brass); border-radius: 4px;
+  box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 4px color-mix(in srgb, var(--brass) 45%, transparent);
+}
+.drawer-label::before, .drawer-label::after {
+  content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+  width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--brass);
+}
+.drawer-label::before { left: 0.5rem; }
+.drawer-label::after { right: 0.5rem; }
 
 /* Navigation in small caps sans, like the Nowa Slupia project */
 nav a, .theme-toggle {
