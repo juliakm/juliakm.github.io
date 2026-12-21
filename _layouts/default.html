@@ -15,9 +15,10 @@
   </script>
 </head>
 <body>
-  <div class="drawer-band" role="img" aria-label="Card catalog drawers at the Library of Congress, 1942"></div>
+  <div class="drawer-band">
+    <a class="drawer-label" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  </div>
   <header class="site-header">
-    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav>
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Projects</a>
       <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
