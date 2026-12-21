@@ -2,15 +2,20 @@ title: Julia Kulla-Mader
 description: Projects about data and the stories behind it.
 url: https://juliakm.com
 
-# Links shown in the footer of every page, in this order.
+# Links shown as icons in the footer of every page, in this order.
+# icon: a file in _includes/icons (Font Awesome Free brand icons, CC BY 4.0).
 social:
   - name: LinkedIn
+    icon: linkedin
     url: https://www.linkedin.com/in/juliakm/
   - name: Medium
+    icon: medium
     url: https://medium.com/@juliakm
   - name: Instagram
+    icon: instagram
     url: https://www.instagram.com/juliakm919/
   - name: Facebook
+    icon: facebook
     url: https://www.facebook.com/JuliaKM
 
 exclude:
