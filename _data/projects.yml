@@ -26,3 +26,15 @@
   subjects:
     - Academy Awards (Motion pictures)—History
     - Motion pictures—Statistics
+
+- title: Can Parents Find It?
+  url: /dps-retrievability/
+  code: https://github.com/juliakm/dps-retrievability
+  year: 2026
+  call_number: [025.04, KUL]
+  summary: How well ChatGPT, Claude, and Google answer Durham parents' questions about Durham Public Schools, where DPS publishes the right answers, and what changes to dpsnc.net would help.
+  subjects:
+    - Durham Public Schools (N.C.)
+    - Information retrieval—Evaluation
+    - Artificial intelligence—Evaluation
+    - School websites
