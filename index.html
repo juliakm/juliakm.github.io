@@ -9,15 +9,21 @@ layout: default
 <ul class="projects" aria-label="Projects">
   {% for p in site.data.projects %}
   <li class="card">
-    <p class="callno" aria-label="Call number">{{ p.call_number | join: '<br>' }}</p>
+    <p class="callno"><span class="visually-hidden">Call number: </span>{{ p.call_number | join: '<br>' }}</p>
     <div class="card-body">
       <p class="dateline">{{ p.year }}</p>
       <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
       <p>{{ p.summary }}</p>
-      <p class="meta"><a href="{{ p.url | relative_url }}">Open project</a>{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
       {% if p.subjects %}<p class="tracings">{% for s in p.subjects %}{{ forloop.index }}. {{ s }}. {% endfor %}I. Title.</p>{% endif %}
     </div>
     <span class="rod-hole" aria-hidden="true"></span>
   </li>
   {% endfor %}
+  <li class="card see-also">
+    <div class="card-body">
+      <h2><a href="https://github.com/juliakm">Code on GitHub</a></h2>
+      <p><em>See also</em> the repositories behind these projects.</p>
+    </div>
+    <span class="rod-hole" aria-hidden="true"></span>
+  </li>
 </ul>
