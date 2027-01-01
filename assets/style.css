@@ -60,7 +60,7 @@ h3, .projects h2 {
   text-transform: none; color: var(--text); margin: 0 0 0.35rem;
 }
 .projects h2 { font-size: 1.4rem; }
-.projects h2 a {
+.projects h2 span {
   color: var(--text);
   text-decoration: underline; text-decoration-color: var(--brass);
   text-decoration-thickness: 1px; text-underline-offset: 0.2em;
@@ -140,14 +140,13 @@ html { overflow-x: clip; }
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 14px -8px rgba(60, 40, 10, 0.25);
 }
 .projects li.card:first-child { padding-top: 1.25rem; }
-/* The title link covers the whole card, so the card is one big click target */
-.projects .card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 3px; }
-.projects .card h2 a:focus-visible { outline: none; }
-.projects .card h2 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* The link itself is a layer the size of the card, named by the card's title. Phones draw their
+   own press effects around the link, so a link around just the title would make only the title flash. */
+.card-link { position: absolute; inset: 0; border-radius: 3px; -webkit-tap-highlight-color: transparent; }
 /* Lift the card slightly, like pulling it from the drawer. Hover only where there's
    a real pointer, so the effect doesn't stick after a tap. */
 .projects li.card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
-.projects li.card:focus-within {
+.projects li.card:has(.card-link:focus-visible) {
   transform: translateY(-3px);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 12px 20px -8px rgba(60, 40, 10, 0.35);
 }
@@ -156,13 +155,21 @@ html { overflow-x: clip; }
     transform: translateY(-3px);
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 12px 20px -8px rgba(60, 40, 10, 0.35);
   }
-  .projects .card:hover h2 a { color: var(--accent); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+  .projects .card:hover h2 span { color: var(--accent); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   /* Keeps the pointer over the card as it lifts, so the bottom edge doesn't flicker */
   .projects li.card:hover::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 4px; }
 }
+/* On touch screens, the whole card tints on a tap. The title itself doesn't change, so it can't flicker. */
+@media (hover: none) {
+  .projects li.card:active {
+    background: color-mix(in srgb, var(--brass) 14%, var(--card));
+    border-color: var(--brass);
+    transition: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .projects li.card { transition: none; }
-  .projects li.card:hover, .projects li.card:focus-within { transform: none; }
+  .projects li.card:hover, .projects li.card:has(.card-link:focus-visible) { transform: none; }
 }
 .projects :is(.callno, .dateline, .tracings) { font-family: var(--mono); font-size: 0.875rem; color: var(--muted); }
 .callno { margin: 0.15rem 0 0; line-height: 1.35; }

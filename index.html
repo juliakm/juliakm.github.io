@@ -12,7 +12,8 @@ layout: default
     <p class="callno"><span class="visually-hidden">Call number: </span>{{ p.call_number | join: '<br>' }}</p>
     <div class="card-body">
       <p class="dateline">{{ p.year }}</p>
-      <h2><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
+      <h2 id="card-{{ forloop.index }}"><span>{{ p.title }}</span></h2>
+      <a class="card-link" href="{{ p.url | relative_url }}" aria-labelledby="card-{{ forloop.index }}"></a>
       <p>{{ p.summary }}</p>
       {% if p.subjects %}<p class="tracings">{% for s in p.subjects %}{{ forloop.index }}. {{ s }}. {% endfor %}I. Title.</p>{% endif %}
     </div>
@@ -21,7 +22,8 @@ layout: default
   {% endfor %}
   <li class="card see-also">
     <div class="card-body">
-      <h2><a href="https://github.com/juliakm">Code on GitHub</a></h2>
+      <h2 id="card-code"><span>Code on GitHub</span></h2>
+      <a class="card-link" href="https://github.com/juliakm" aria-labelledby="card-code"></a>
       <p><em>See also</em> the repositories behind these projects.</p>
     </div>
     <span class="rod-hole" aria-hidden="true"></span>

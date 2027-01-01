@@ -16,7 +16,7 @@
     })();
   </script>
 </head>
-<body>
+<body ontouchstart="">{% comment %} Lets :active styles work on iPhones {% endcomment %}
   <div class="drawer-band">
     <a class="drawer-label" href="{{ '/' | relative_url }}">{{ site.title }}</a>
   </div>
